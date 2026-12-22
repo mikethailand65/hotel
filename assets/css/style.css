@@ -1,0 +1,147 @@
+/* ไฟล์: assets/css/style.css
+   หน้าที่: ธีม Modern Minimal Luxury Hotel (น้ำตาล ครีม ขาว ทองอ่อน) */
+
+:root {
+    --brown-900: #3b2a1e;
+    --brown-700: #5a3e2b;
+    --brown-500: #8b6b4e;
+    --cream: #f6efe6;
+    --cream-dark: #ece1d1;
+    --gold: #c9a96e;
+    --gold-dark: #a88a52;
+    --text: #3d3027;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Cormorant Garamond', 'Prompt', serif;
+    font-weight: 700;
+    color: var(--brown-900);
+}
+
+a { color: var(--brown-700); }
+a:hover { color: var(--gold-dark); }
+
+/* ---------- ปุ่ม ---------- */
+.btn-gold {
+    background-color: var(--gold);
+    border: 1px solid var(--gold);
+    color: var(--brown-900);
+    font-weight: 500;
+}
+.btn-gold:hover, .btn-gold:focus {
+    background-color: var(--gold-dark);
+    border-color: var(--gold-dark);
+    color: #fff;
+}
+.btn-brown {
+    background-color: var(--brown-700);
+    border: 1px solid var(--brown-700);
+    color: #fff;
+}
+.btn-brown:hover { background-color: var(--brown-900); color: #fff; }
+.btn-outline-gold {
+    border: 1px solid var(--gold-dark);
+    color: var(--brown-700);
+    background: transparent;
+}
+.btn-outline-gold:hover { background-color: var(--gold); color: var(--brown-900); }
+
+/* ---------- เมนูนำทาง ---------- */
+.navbar-hotel { background-color: var(--brown-900); padding: .8rem 0; }
+.navbar-hotel .navbar-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--gold);
+}
+.navbar-hotel .nav-link { color: var(--cream); font-size: .95rem; }
+.navbar-hotel .nav-link:hover,
+.navbar-hotel .nav-link.active { color: var(--gold); }
+.dropdown-menu { border: 1px solid var(--cream-dark); }
+.dropdown-item:active { background-color: var(--gold); color: var(--brown-900); }
+
+/* ---------- ฟอร์ม ---------- */
+.form-control, .form-select { border-color: var(--cream-dark); background-color: #fff; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 .2rem rgba(201, 169, 110, .25);
+}
+.form-label { font-weight: 500; font-size: .9rem; }
+
+/* ---------- การ์ดสมัคร/เข้าสู่ระบบ ---------- */
+.auth-wrapper { min-height: 75vh; display: flex; align-items: center; padding: 2.5rem 0; }
+.auth-card {
+    background: #fff;
+    border: 0;
+    border-top: 4px solid var(--gold);
+    border-radius: .75rem;
+    box-shadow: 0 10px 35px rgba(59, 42, 30, .12);
+}
+.auth-title { font-size: 2.2rem; }
+.auth-sub { color: var(--brown-500); font-size: .95rem; }
+
+/* ---------- หัวข้อส่วนต่าง ๆ ---------- */
+.section-title { text-align: center; margin-bottom: 2.5rem; }
+.section-title h2 { font-size: 2.4rem; }
+.section-title .line {
+    display: block;
+    width: 70px;
+    height: 3px;
+    background: var(--gold);
+    margin: .6rem auto 0;
+}
+
+/* ---------- Hero (หน้าแรก) ---------- */
+.hero {
+    background: linear-gradient(rgba(59, 42, 30, .65), rgba(59, 42, 30, .65)),
+                url('../images/hero.jpg') center/cover no-repeat, var(--brown-700);
+    color: #fff;
+    padding: 7rem 0;
+    text-align: center;
+}
+.hero h1 { color: #fff; font-size: 3.4rem; }
+.hero p { color: var(--cream); font-size: 1.1rem; }
+
+/* ---------- การ์ดห้องพัก ---------- */
+.room-card {
+    background: #fff;
+    border: 0;
+    border-radius: .75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(59, 42, 30, .08);
+    transition: transform .2s, box-shadow .2s;
+    height: 100%;
+}
+.room-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(59, 42, 30, .15); }
+.room-card img { width: 100%; height: 220px; object-fit: cover; }
+.room-price { color: var(--gold-dark); font-weight: 600; font-size: 1.15rem; }
+
+/* ---------- กล่องสรุปทั่วไป ---------- */
+.box-soft {
+    background: #fff;
+    border-radius: .75rem;
+    box-shadow: 0 4px 18px rgba(59, 42, 30, .08);
+    padding: 1.5rem;
+}
+
+/* ---------- ส่วนท้าย ---------- */
+.site-footer { background-color: var(--brown-900); color: var(--cream-dark); font-size: .92rem; }
+.site-footer a { color: var(--cream-dark); text-decoration: none; }
+.site-footer a:hover { color: var(--gold); }
+.site-footer li { margin-bottom: .4rem; }
+.footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 1.6rem;
+    letter-spacing: .08em;
+}
+.footer-title { color: var(--gold); font-weight: 500; }
+.footer-bottom { background-color: #2c1f16; font-size: .85rem; }

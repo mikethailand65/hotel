@@ -1,0 +1,10 @@
+# ไฟล์: uploads/.htaccess
+# หน้าที่: ป้องกันไม่ให้ไฟล์ PHP ที่ถูกแอบอัปโหลดมาทำงานได้ (เสริมความปลอดภัยอีกชั้น)
+
+# ปิดการรันสคริปต์ทุกชนิดในโฟลเดอร์นี้
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps|phar|cgi|pl|py|sh)$">
+    Require all denied
+</FilesMatch>
+
+# ห้ามแสดงรายชื่อไฟล์ในโฟลเดอร์
+Options -Indexes
