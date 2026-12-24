@@ -132,16 +132,18 @@ function calc_total(float $price_per_night, int $nights): float
 
 /* =====================================================
    ตรวจห้องว่าง
-   ห้องไม่ว่าง = มีการจองสถานะ confirmed / checked_in ที่ช่วงวันทับกัน
+   ห้องไม่ว่าง = มีการจองสถานะ pending / confirmed / checked_in ที่ช่วงวันทับกัน
    ช่วงทับกันเมื่อ: เข้าพักเดิม < วันออกใหม่  และ  ออกเดิม > วันเข้าใหม่
    (วันออกของคนเก่า = วันเข้าของคนใหม่ได้ ไม่ถือว่าทับ)
    ===================================================== */
 
-function is_room_available(PDO $pdo, int $room_id, string $check_in, string $check_out, ?int $exclude_booking_id = null): bool
+function is_room_available(PDO $pdo, int $room_id, string $check_in, string $check_out, ?int $exclude_booking_id = null, bool $include_pending = true): bool
 {
+    // ตอนลูกค้าจอง: รายการรอยืนยันก็ถือว่าห้องไม่ว่าง / ตอนแอดมินยืนยัน: นับเฉพาะที่ยืนยันแล้ว
+    $statuses = $include_pending ? "'pending','confirmed','checked_in'" : "'confirmed','checked_in'";
     $sql = "SELECT COUNT(*) FROM bookings
             WHERE room_id = ?
-              AND status IN ('confirmed','checked_in')
+              AND status IN ($statuses)
               AND check_in < ? AND check_out > ?";
     $params = [$room_id, $check_out, $check_in];
 
@@ -192,7 +194,7 @@ function search_rooms(PDO $pdo, ?string $check_in = null, ?string $check_out = n
         $sql .= " AND NOT EXISTS (
                     SELECT 1 FROM bookings b
                     WHERE b.room_id = r.id
-                      AND b.status IN ('confirmed','checked_in')
+                      AND b.status IN ('pending','confirmed','checked_in')
                       AND b.check_in < ? AND b.check_out > ?)";
         $params[] = $check_out;
         $params[] = $check_in;

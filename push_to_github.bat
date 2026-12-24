@@ -20,7 +20,7 @@ git diff --cached --quiet || git commit -m "Update hotel booking project"
 git branch -M main
 
 git remote remove origin >nul 2>&1
-git remote add origin https://github.com/mikethailand65/hotel_booking.git
+git remote add origin https://github.com/mikethailand65/hotel.git
 
 git push -u origin main
 if errorlevel 1 (
@@ -28,6 +28,6 @@ if errorlevel 1 (
     echo PUSH FAILED. Please take a screenshot of this window.
 ) else (
     echo.
-    echo DONE. See https://github.com/mikethailand65/hotel_booking
+    echo DONE. See https://github.com/mikethailand65/hotel
 )
 pause
