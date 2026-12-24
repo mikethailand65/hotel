@@ -179,6 +179,14 @@ INSERT INTO rooms (room_number, room_type_id, floor, description, status) VALUES
 ('401', 4, 4, 'ห้อง Family ชั้น 4 พื้นที่กว้าง',  'available'),
 ('402', 4, 4, 'ห้อง Family ชั้น 4 มีระเบียง',     'available');
 
--- หมายเหตุ: ยังไม่ใส่ข้อมูลใน room_images
--- แอดมินจะอัปโหลดรูปผ่านหน้า admin/rooms.php
--- ถ้าห้องไหนยังไม่มีรูป ระบบจะแสดงรูปสำรองจาก assets/images/no-image.jpg
+-- รูปห้องพัก
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room101.jpg', 1 FROM rooms WHERE room_number = '101';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room102.jpg', 1 FROM rooms WHERE room_number = '102';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room103.jpg', 1 FROM rooms WHERE room_number = '103';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room201.jpg', 1 FROM rooms WHERE room_number = '201';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room202.jpg', 1 FROM rooms WHERE room_number = '202';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room203.jpg', 1 FROM rooms WHERE room_number = '203';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room301.jpg', 1 FROM rooms WHERE room_number = '301';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room302.jpg', 1 FROM rooms WHERE room_number = '302';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room401.jpg', 1 FROM rooms WHERE room_number = '401';
+INSERT INTO room_images (room_id, image_path, is_cover) SELECT id, 'assets/images/rooms/room402.jpg', 1 FROM rooms WHERE room_number = '402';
